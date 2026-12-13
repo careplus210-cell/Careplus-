@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f8c">
+<title>CarePlus - Admin Panel</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f8;color:#243b40}
+header{background:#087f8c;color:white;padding:22px;text-align:center}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0000000d}
+.card h3{margin-top:0}
+.card p{color:#64777b;font-size:14px}
+button{background:#087f8c;color:white;border:0;padding:11px 16px;border-radius:7px;margin:5px;cursor:pointer}
+button:hover{opacity:.85}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccdadd;border-radius:7px}
+section{margin-bottom:25px}
+.stat{font-size:28px;font-weight:bold;color:#087f8c}
+.note{background:#e6f5f5;padding:15px;border-radius:8px;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>CarePlus Admin Panel</h2>
+<p style="color:white">Platform Management Dashboard</p>
+</header>
+
+<div class="container">
+
+<section>
+<h2>Dashboard Overview</h2>
+
+<div class="grid">
+
+<div class="card">
+<p>Total Doctors</p>
+<div class="stat">0</div>
+</div>
+
+<div class="card">
+<p>Total Patients</p>
+<div class="stat">0</div>
+</div>
+
+<div class="card">
+<p>Total Appointments</p>
+<div class="stat">0</div>
+</div>
+
+<div class="card">
+<p>Pending Verifications</p>
+<div class="stat">0</div>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="card">
+<h3>Doctor Verification</h3>
+<p>Review doctor registration details and uploaded documents.</p>
+<button onclick="demo('Doctor Verification')">Open Verification</button>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h3>Subscription Management</h3>
+<p>Manage monthly subscription fees according to qualification.</p>
+
+<label>Qualification</label>
+<select id="qualification">
+<option>MBBS</option>
+<option>MBBS + MD</option>
+<option>BAMS</option>
+<option>BAMS + MD</option>
+<option>BHMS</option>
+<option>BHMS + MD</option>
+<option>BUMS</option>
+<option>BUMS + MD</option>
+<option>BDS</option>
+<option>MDS</option>
+<option>BSMS</option>
+<option>BNYS</option>
+<option>BNYS + MD</option>
+<option>BPT</option>
+<option>MPT</option>
+</select>
+
+<label>Monthly Fee (₹)</label>
+<input type="number" id="fee" placeholder="Enter subscription amount">
+
+<button onclick="saveFee()">Save Fee (Demo)</button>
+
+</div>
+</section>
+
+<section>
+<div class="grid">
+
+<div class="card">
+<h3>Patient Management</h3>
+<p>Manage patient accounts and support requests.</p>
+<button onclick="demo('Patient Management')">Open</button>
+</div>
+
+<div class="card">
+<h3>Appointment Management</h3>
+<p>Monitor consultations and appointment status.</p>
+<button onclick="demo('Appointment Management')">Open</button>
+</div>
+
+<div class="card">
+<h3>Payment Management</h3>
+<p>Monitor payments, refunds and subscription transactions.</p>
+<button onclick="demo('Payment Management')">Open</button>
+</div>
+
+<div class="card">
+<h3>Reviews & Complaints</h3>
+<p>Review patient feedback and complaints.</p>
+<button onclick="demo('Reviews and Complaints')">Open</button>
+</div>
+
+<div class="card">
+<h3>Reports & Analytics</h3>
+<p>View platform activity and financial reports.</p>
+<button onclick="demo('Reports and Analytics')">Open</button>
+</div>
+
+<div class="card">
+<h3>Admin Settings</h3>
+<p>Platform settings and administrator permissions.</p>
+<button onclick="demo('Admin Settings')">Open</button>
+</div>
+
+</div>
+</section>
+
+<div class="note">
+<strong>Development Notice:</strong> This is a frontend demonstration. Real admin authentication, database, doctor verification, payment management and access permissions will be connected through a secure backend.
+</div>
+
+</div>
+
+<script>
+function demo(name){
+alert(name + " feature will be connected to the secure backend.");
+}
+
+function saveFee(){
+let qualification=document.getElementById("qualification").value;
+let fee=document.getElementById("fee").value;
+
+if(!fee || fee<0){
+alert("Please enter a valid fee.");
+return;
+}
+
+alert("Demo only: "+qualification+" fee set to ₹"+fee);
+}
+</script>
+
+</body>
+</html>

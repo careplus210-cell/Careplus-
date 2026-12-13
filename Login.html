@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f8c">
+<title>CarePlus - Login</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f1f7f8;
+color:#18343b;
+}
+header{
+background:#087f8c;
+color:white;
+text-align:center;
+padding:25px;
+}
+.container{
+max-width:450px;
+margin:35px auto;
+padding:15px;
+}
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 15px #00000010;
+}
+h2{text-align:center}
+p{text-align:center;color:#687b80}
+label{font-weight:bold;font-size:14px}
+input{
+width:100%;
+padding:14px;
+margin:10px 0 18px;
+border:1px solid #ccdadd;
+border-radius:8px;
+}
+button{
+width:100%;
+padding:14px;
+border:0;
+border-radius:8px;
+background:#087f8c;
+color:white;
+font-size:16px;
+margin-top:10px;
+}
+.secondary{
+background:#e6f3f4;
+color:#087f8c;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>CarePlus</h2>
+<p style="color:white">Healthcare. Connected.</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h2>Welcome Back</h2>
+<p>Login to your CarePlus account</p>
+
+<label>Choose Account Type</label>
+<select id="account" style="width:100%;padding:13px;border-radius:8px;margin:10px 0 18px">
+<option value="patient">Patient</option>
+<option value="doctor">Doctor</option>
+</select>
+
+<label>Mobile Number</label>
+<input type="tel" id="mobile" placeholder="Enter mobile number" maxlength="10">
+
+<button onclick="login()">Continue</button>
+
+<p style="margin-top:20px">New to CarePlus?</p>
+
+<button class="secondary" onclick="register()">Create Account</button>
+
+<button class="secondary" onclick="location.href='index.html'">Back to Home</button>
+
+</div>
+</div>
+
+<script>
+function login(){
+let mobile=document.getElementById("mobile").value;
+if(!/^[6-9][0-9]{9}$/.test(mobile)){
+alert("Please enter a valid 10-digit Indian mobile number.");
+return;
+}
+alert("Login system will be connected to secure OTP authentication.");
+}
+
+function register(){
+let type=document.getElementById("account").value;
+if(type==="patient"){
+location.href="patient.html";
+}else{
+location.href="doctor.html";
+}
+}
+</script>
+
+</body>
+</html>

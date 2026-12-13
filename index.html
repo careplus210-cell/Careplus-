@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f8c">
+<title>CarePlus - Healthcare Connected</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f8fa;color:#18313b}
+header{background:#087f8c;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{margin:6px 0 0}
+main{max-width:600px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;margin:15px 0;border-radius:16px;box-shadow:0 3px 14px #0001}
+h2{color:#087f8c}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#087f8c;color:white;font-size:16px;margin:8px 0}
+.secondary{background:#e5f3f4;color:#087f8c}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd9dc;border-radius:9px}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#687d84}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>CarePlus</h1>
+<p>Healthcare. Connected.</p>
+</header>
+
+<main>
+
+<section id="home" class="card">
+<h2>Welcome to CarePlus</h2>
+<p>Your healthcare, connected with trusted doctors.</p>
+<h3>Continue as</h3>
+<button onclick="show('patient')">Continue as Patient</button>
+<button class="secondary" onclick="show('doctor')">Continue as Doctor</button>
+</section>
+
+<section id="patient" class="card hidden">
+<h2>Patient Portal</h2>
+<p>Welcome to your healthcare dashboard.</p>
+<button onclick="show('search')">Find Doctors</button>
+<button class="secondary" onclick="show('home')">Back</button>
+</section>
+
+<section id="doctor" class="card hidden">
+<h2>Doctor Registration</h2>
+<input placeholder="Full Name">
+<input type="tel" placeholder="Mobile Number">
+<input type="email" placeholder="Email Address">
+
+<select>
+<option>Select Qualification</option>
+<option>MBBS</option>
+<option>MBBS + MD</option>
+<option>BAMS</option>
+<option>BAMS + MD</option>
+<option>BHMS</option>
+<option>BHMS + MD</option>
+<option>BUMS</option>
+<option>BUMS + MD</option>
+<option>BDS</option>
+<option>MDS</option>
+<option>BSMS</option>
+<option>BNYS</option>
+<option>BNYS + MD</option>
+<option>BPT</option>
+<option>MPT</option>
+</select>
+
+<input placeholder="Specialization">
+<input placeholder="Professional Registration Number">
+<input placeholder="Registration Council">
+<input placeholder="College / University">
+<input type="number" placeholder="Years of Experience">
+
+<button onclick="alert('Demo form only. Backend registration is not connected yet.')">Submit Registration</button>
+<button class="secondary" onclick="show('home')">Back</button>
+</section>
+
+<section id="search" class="card hidden">
+<h2>Find a Doctor</h2>
+<input placeholder="Search by doctor or specialization">
+<p>Doctor listings will appear here after backend integration.</p>
+<button class="secondary" onclick="show('patient')">Back</button>
+</section>
+
+</main>
+
+<footer>© 2026 CarePlus Healthcare</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>

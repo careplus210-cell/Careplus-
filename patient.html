@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f8c">
+<title>CarePlus - Patient Portal</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f8fa;color:#18343b}
+header{background:#087f8c;color:white;padding:22px;text-align:center}
+.container{max-width:750px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;margin:16px 0;border-radius:14px;box-shadow:0 3px 15px #0000000d}
+h2{margin-top:0}
+p{color:#63777c;line-height:1.5}
+button{background:#087f8c;color:white;border:0;padding:12px 18px;border-radius:8px;margin-top:10px}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccdadd;border-radius:7px}
+a{color:white;text-decoration:none}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>CarePlus Patient Portal</h2>
+<p style="color:white">Healthcare. Connected.</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Welcome, Patient!</h2>
+<p>Connect with healthcare professionals from the comfort of your home.</p>
+</div>
+
+<div class="card">
+<h2>Find a Doctor</h2>
+
+<input type="text" placeholder="Search doctor by name">
+
+<select>
+<option>Select Qualification</option>
+<option>MBBS</option>
+<option>BAMS</option>
+<option>BHMS</option>
+<option>BUMS</option>
+<option>BNYS</option>
+<option>BDS</option>
+<option>BPT</option>
+</select>
+
+<select>
+<option>Select Speciality</option>
+<option>General Physician</option>
+<option>Acupuncture</option>
+<option>Yoga Therapy</option>
+<option>Physiotherapy</option>
+<option>Nutrition</option>
+</select>
+
+<button onclick="alert('Doctor search will be connected to the database.')">Search Doctors</button>
+</div>
+
+<div class="card">
+<h2>Consultation Options</h2>
+<p>Choose your comfortable consultation mode:</p>
+<button onclick="alert('Audio consultation will be available soon.')">Audio Call</button>
+<button onclick="alert('Video consultation will be available soon.')">Video Call</button>
+<button onclick="alert('Chat consultation will be available soon.')">Chat</button>
+</div>
+
+<div class="card">
+<h2>My Health Records</h2>
+<p>Medical history, prescriptions and reports will be available here.</p>
+<button onclick="alert('Health records feature is under development.')">My Records</button>
+</div>
+
+<div class="card">
+<h2>My Appointments</h2>
+<p>Manage your upcoming and previous consultations.</p>
+<button onclick="alert('Appointment management is under development.')">View Appointments</button>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087f8c">
+<meta name="description" content="CarePlus - Healthcare. Connected.">
 <link rel="manifest" href="./manifest.json">
 <title>CarePlus - Healthcare Connected</title>
 
@@ -13,18 +14,24 @@ body{
 font-family:Arial,sans-serif;
 background:#f3f8fa;
 color:#18343b;
+min-height:100vh;
 }
 header{
 background:#087f8c;
 color:white;
-padding:25px 20px;
+padding:22px 18px;
 text-align:center;
 }
 .logo{font-size:30px;font-weight:bold}
-header p{margin-top:7px}
-.container{max-width:900px;margin:35px auto;padding:15px}
-h2{text-align:center;margin-bottom:10px}
-.subtitle{text-align:center;color:#65777c;margin-bottom:30px}
+.tagline{margin-top:7px;font-size:14px}
+main{
+max-width:900px;
+margin:45px auto;
+padding:20px;
+text-align:center;
+}
+h1{font-size:28px;margin-bottom:12px}
+.intro{color:#587078;line-height:1.6;margin-bottom:30px}
 .cards{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -34,98 +41,88 @@ gap:18px;
 background:white;
 padding:28px 20px;
 border-radius:16px;
-text-align:center;
-box-shadow:0 4px 18px #0000000d;
+box-shadow:0 5px 20px #1233;
 }
-.icon{font-size:42px;margin-bottom:15px}
-.card h3{margin-bottom:10px}
-.card p{color:#687b80;font-size:14px;line-height:1.5}
+.icon{font-size:42px;margin-bottom:14px}
+.card h2{font-size:21px;margin-bottom:10px}
+.card p{color:#60777d;font-size:14px;line-height:1.5;margin-bottom:20px}
 button{
 background:#087f8c;
 color:white;
 border:0;
-padding:12px 24px;
-border-radius:8px;
-margin-top:20px;
+border-radius:9px;
+padding:13px 22px;
 font-size:15px;
+font-weight:bold;
+width:100%;
 cursor:pointer;
 }
-button:hover{background:#066873}
-footer{text-align:center;padding:25px;color:#718187;font-size:13px}
-#message{
-display:none;
-background:white;
-padding:20px;
-border-radius:12px;
-margin-top:20px;
+button:hover{background:#066671}
+footer{
 text-align:center;
+padding:25px;
+color:#70858a;
+font-size:13px;
 }
 </style>
 </head>
 
 <body>
-
 <header>
 <div class="logo">CarePlus</div>
-<p>Healthcare. Connected.</p>
+<div class="tagline">Healthcare. Connected.</div>
 </header>
 
-<main class="container">
-
-<h2>Welcome to CarePlus</h2>
-<p class="subtitle">
-Your healthcare, your choice. Connect with trusted professionals.
+<main>
+<h1>Welcome to CarePlus</h1>
+<p class="intro">
+Your healthcare, connected in one place.<br>
+Choose how you want to continue.
 </p>
 
 <div class="cards">
 
 <div class="card">
 <div class="icon">🧑‍⚕️</div>
-<h3>Patient Portal</h3>
-<p>Find doctors, book appointments and consult through video, audio or chat.</p>
-<button onclick="location.href='login.html'">Continue as Patient</button>
+<h2>Doctor</h2>
+<p>Register as a doctor, manage appointments and consult patients online.</p>
+<button onclick="location.href='./Login.html?type=doctor'">
+Continue as Doctor
+</button>
 </div>
 
 <div class="card">
-<div class="icon">👨‍⚕️</div>
-<h3>Doctor Portal</h3>
-<p>Register as a doctor, manage appointments and consult patients online.</p>
-<button onclick="location.href='login.html'">Continue as Doctor</button>
+<div class="icon">🩺</div>
+<h2>Patient</h2>
+<p>Find doctors, book appointments and access online consultations.</p>
+<button onclick="location.href='./Login.html?type=patient'">
+Continue as Patient
+</button>
 </div>
 
 <div class="card">
 <div class="icon">🔐</div>
-<h3>Admin Panel</h3>
-<p>Manage doctors, subscriptions, appointments and platform operations.</p>
-<button onclick="location.href='admin.html'">Admin Login</button>
+<h2>Admin</h2>
+<p>Administration and platform management.</p>
+<button onclick="location.href='./admin.html'">
+Admin Panel
+</button>
 </div>
 
 </div>
-
-<div id="message">
-<h3 id="selected"></h3>
-<p style="margin-top:10px;color:#687b80">
-This portal is being developed. Login and registration will be connected in the next development steps.
-</p>
-</div>
-
 </main>
 
 <footer>
-© 2026 CarePlus. All rights reserved.
+© 2026 CarePlus. Healthcare. Connected.
 </footer>
 
 <script>
-function showMessage(name){
-document.getElementById("selected").innerText=name;
-document.getElementById("message").style.display="block";
-}
 if("serviceWorker" in navigator){
 window.addEventListener("load",()=>{
-navigator.serviceWorker.register("./service-worker.js");
+navigator.serviceWorker.register("./service-worker.js")
+.catch(error=>console.log("Service worker:",error));
 });
 }
 </script>
-
 </body>
 </html>

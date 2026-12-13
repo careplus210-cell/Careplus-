@@ -4,109 +4,128 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087f8c">
-<title>CarePlus - Healthcare Connected</title>
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#087f8c">
+<title>CarePlus - Healthcare Connected</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f3f8fa;color:#18313b}
-header{background:#087f8c;color:white;padding:22px;text-align:center}
-header h1{margin:0;font-size:28px}
-header p{margin:6px 0 0}
-main{max-width:600px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;margin:15px 0;border-radius:16px;box-shadow:0 3px 14px #0001}
-h2{color:#087f8c}
-button{width:100%;padding:15px;border:0;border-radius:10px;background:#087f8c;color:white;font-size:16px;margin:8px 0}
-.secondary{background:#e5f3f4;color:#087f8c}
-input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd9dc;border-radius:9px}
-.hidden{display:none}
-footer{text-align:center;padding:25px;color:#687d84}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#f3f8fa;
+color:#18343b;
+}
+header{
+background:#087f8c;
+color:white;
+padding:25px 20px;
+text-align:center;
+}
+.logo{font-size:30px;font-weight:bold}
+header p{margin-top:7px}
+.container{max-width:900px;margin:35px auto;padding:15px}
+h2{text-align:center;margin-bottom:10px}
+.subtitle{text-align:center;color:#65777c;margin-bottom:30px}
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+.card{
+background:white;
+padding:28px 20px;
+border-radius:16px;
+text-align:center;
+box-shadow:0 4px 18px #0000000d;
+}
+.icon{font-size:42px;margin-bottom:15px}
+.card h3{margin-bottom:10px}
+.card p{color:#687b80;font-size:14px;line-height:1.5}
+button{
+background:#087f8c;
+color:white;
+border:0;
+padding:12px 24px;
+border-radius:8px;
+margin-top:20px;
+font-size:15px;
+cursor:pointer;
+}
+button:hover{background:#066873}
+footer{text-align:center;padding:25px;color:#718187;font-size:13px}
+#message{
+display:none;
+background:white;
+padding:20px;
+border-radius:12px;
+margin-top:20px;
+text-align:center;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>CarePlus</h1>
+<div class="logo">CarePlus</div>
 <p>Healthcare. Connected.</p>
 </header>
 
-<main>
+<main class="container">
 
-<section id="home" class="card">
 <h2>Welcome to CarePlus</h2>
-<p>Your healthcare, connected with trusted doctors.</p>
-<h3>Continue as</h3>
-<button onclick="show('patient')">Continue as Patient</button>
-<button class="secondary" onclick="show('doctor')">Continue as Doctor</button>
-</section>
+<p class="subtitle">
+Your healthcare, your choice. Connect with trusted professionals.
+</p>
 
-<section id="patient" class="card hidden">
-<h2>Patient Portal</h2>
-<p>Welcome to your healthcare dashboard.</p>
-<button onclick="show('search')">Find Doctors</button>
-<button class="secondary" onclick="show('home')">Back</button>
-</section>
+<div class="cards">
 
-<section id="doctor" class="card hidden">
-<h2>Doctor Registration</h2>
-<input placeholder="Full Name">
-<input type="tel" placeholder="Mobile Number">
-<input type="email" placeholder="Email Address">
+<div class="card">
+<div class="icon">🧑‍⚕️</div>
+<h3>Patient Portal</h3>
+<p>Find doctors, book appointments and consult through video, audio or chat.</p>
+<button onclick="showMessage('Patient Portal')">Continue as Patient</button>
+</div>
 
-<select>
-<option>Select Qualification</option>
-<option>MBBS</option>
-<option>MBBS + MD</option>
-<option>BAMS</option>
-<option>BAMS + MD</option>
-<option>BHMS</option>
-<option>BHMS + MD</option>
-<option>BUMS</option>
-<option>BUMS + MD</option>
-<option>BDS</option>
-<option>MDS</option>
-<option>BSMS</option>
-<option>BNYS</option>
-<option>BNYS + MD</option>
-<option>BPT</option>
-<option>MPT</option>
-</select>
+<div class="card">
+<div class="icon">👨‍⚕️</div>
+<h3>Doctor Portal</h3>
+<p>Register as a doctor, manage appointments and consult patients online.</p>
+<button onclick="showMessage('Doctor Portal')">Continue as Doctor</button>
+</div>
 
-<input placeholder="Specialization">
-<input placeholder="Professional Registration Number">
-<input placeholder="Registration Council">
-<input placeholder="College / University">
-<input type="number" placeholder="Years of Experience">
+<div class="card">
+<div class="icon">🔐</div>
+<h3>Admin Panel</h3>
+<p>Manage doctors, subscriptions, appointments and platform operations.</p>
+<button onclick="showMessage('Admin Panel')">Admin Login</button>
+</div>
 
-<button onclick="alert('Demo form only. Backend registration is not connected yet.')">Submit Registration</button>
-<button class="secondary" onclick="show('home')">Back</button>
-</section>
+</div>
 
-<section id="search" class="card hidden">
-<h2>Find a Doctor</h2>
-<input placeholder="Search by doctor or specialization">
-<p>Doctor listings will appear here after backend integration.</p>
-<button class="secondary" onclick="show('patient')">Back</button>
-</section>
+<div id="message">
+<h3 id="selected"></h3>
+<p style="margin-top:10px;color:#687b80">
+This portal is being developed. Login and registration will be connected in the next development steps.
+</p>
+</div>
 
 </main>
 
-<footer>© 2026 CarePlus Healthcare</footer>
+<footer>
+© 2026 CarePlus. All rights reserved.
+</footer>
 
 <script>
-function show(id){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
+function showMessage(name){
+document.getElementById("selected").innerText=name;
+document.getElementById("message").style.display="block";
+}
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./service-worker.js");
+});
 }
 </script>
 
 </body>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js");
-  });
-}
-  </script>
 </html>
